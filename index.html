@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- EDIT: page title shown in the browser tab -->
+  <title>Hari Sri SasiVathana | Portfolio</title>
+  <meta name="description" content="EDIT: one short sentence about you, shown in Google results.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  <!-- Snow forest background (styled in style.css, do not edit) -->
+  <div class="forest" aria-hidden="true">
+    <div class="forest__moon"></div>
+    <div class="forest__layer forest__far"></div>
+    <div class="forest__layer forest__mid"></div>
+    <div class="forest__layer forest__near"></div>
+  </div>
+
+  <!-- Falling snow (drawn by script.js, do not edit) -->
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <!-- Custom cursor (moved by script.js, do not edit) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav">
+    <a href="#home" class="nav__logo">
+      <!-- EDIT: your first name or initials -->
+    Hari Sri <span aria-hidden="true">❄</span>
+    </a>
+    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav__links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#Achievements">Certificates</a>
+      <a href="#hobbies">Hobbies</a>
+      <a href="#contact">Contact</a>
+      <button class="snow-btn" id="snowBtn" aria-pressed="true" title="Turn snowfall on or off">Snow: on</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ HOME ============ -->
+    <section id="home" class="hero">
+      <div class="hero__text">
+        <p class="hero__hello">Hello, I'm</p>
+        <!-- EDIT: your full name -->
+        <h1>Hari Sri SasiVathana</h1>
+        <!-- EDIT: your course and college -->
+        <p class="hero__role">B.Tech 1st Year | Newton School of Technology , Bangalore</p>
+        <!-- EDIT: your tagline -->
+        <p class="hero__tagline"><span id="typed">Starting small, building steadily</span><span class="caret" aria-hidden="true"></span></p>
+        <div class="hero__buttons">
+          <a href="#Achievements" class="btn btn--solid">See my Achievements</a>
+          <a href="#contact" class="btn btn--outline">Get in touch</a>
+        </div>
+      </div>
+
+      <!-- Snow globe photo. EDIT: put your photo at images/photo.jpg -->
+      <div class="globe">
+        <div class="globe__glass">
+          <img src="images/profile.jpeg" alt="Photo of Hari Sri"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+          <span class="globe__fallback">YN</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section">
+      <h2>About me</h2>
+      <div class="about">
+        <div class="about__text">
+          <!-- EDIT: write 2 or 3 paragraphs. Add or delete <p> lines freely -->
+          <p>Hi, I'm Hari Sri SasiVathana, a first-year B.Tech Computer Science student at Newton School of Technology, Bangalore. I'm originally from Pondicherry.</p>
+          <p>I enjoy turning ideas into things that work on the screen. I'm comfortable with the basics of Python, and I'm now building my skills in HTML, CSS and JavaScript to create websites people can actually use. This winter portfolio is one of my first big projects.</p>
+          <p>Outside of coding, I love playing sports, working out, and binge-watching movies 
+          
+        </div>
+        <!-- EDIT: quick facts. Change the label and value, add or delete rows -->
+        <dl class="facts">
+          <div><dt>Studying</dt><dd>BTech, Computer Science</dd></div>
+          <div><dt>Based in</dt><dd>Bangalore</dd></div>
+          <div><dt>Learning</dt><dd>Python, HTML, CSS, System and AI</dd></div>
+          <div><dt>Open to</dt><dd>Internships, hackathons, workshops</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <p class="section__note">Hover over an ornament (tap on a phone).</p>
+      <div class="garland" aria-hidden="true"></div>
+      <ul class="ornaments">
+        <!-- EDIT: one <li> per skill. data-note is the small text on hover.
+             Colour options for the class: ball--red, ball--green, ball--gold, ball--ice -->
+        <li class="ornament"><button class="ball ball--red" data-note="Structure of web pages">Python</button></li>
+        <li class="ornament"><button class="ball ball--green" data-note="Styling and layout">HTML</button></li>
+        <li class="ornament"><button class="ball ball--gold" data-note="Scripts and logic">CSS</button></li>
+        <li class="ornament"><button class="ball ball--ice" data-note="Currently learning">JavaScript</button></li>
+        <li class="ornament"><button class="ball ball--red" data-note="Version control">Git and Github</button></li>
+      </ul>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section id="education" class="section">
+      <h2>Education</h2>
+      <ol class="timeline">
+        <!-- EDIT: one <li> per step. Put the newest first or last, your choice -->
+        <li>
+          <span class="timeline__when"> 2026 - Currently pursuing my first year of B.Tech degree at my college</span>
+          <h3>B.Tech in Computer Science</h3>
+          <p>Newton School of Technology, Bangalore</p>
+        </li>
+        <li>
+          <span class="timeline__when">2024-2025</span>
+          <h3>Class 12</h3>
+          <p>Maharishi International Residential School , Sriperumbudur , Kanchipuram District , Tamil Nadu</p>
+        </li>
+        <li>
+          <span class="timeline__when">2022-2023</span>
+          <h3>Class 10</h3>
+          <p>The PSBB Millennium School , Cuddalore , Tamil Nadu </p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ CERTIFICATES ============ -->
+    <section id="Achievements" class="section">
+      <h2>Certificates and Achievements</h2>
+      <p class="section__note">Select a certificate to open it.</p>
+        <div class="grid certs">
+  <!-- EDIT: one <figure> per certificate. Copy a block to add more.
+       Change the image path (twice), the alt text, the title and the description -->
+          <figure class="cert">
+            <button class="cert__open" data-full="images/2026 ICPC Asia West Amritapuri Preliminary Contest participation certificate.png" aria-label="View certificate: ICPC Asia West Amritapuri Preliminary Contest participation certificate">
+              <img src="images/2026 ICPC Asia West Amritapuri Preliminary Contest participation certificate.png" alt="ICPC Asia West Amritapuri Preliminary Contest participation certificate" loading="lazy">
+            </button>
+            <figcaption>
+              <h3>ICPC Regionals Online Preliminary round - Participation</h3>
+              <p>My first attemp to ICPC Regionals - Amritapuri (Oct,2026)</p>
+            </figcaption>
+          </figure>
+
+          <figure class="cert">
+            <button class="cert__open" data-full="images/be10X certificate.png" aria-label="View certificate: be10x AI Tools Workshop">
+              <img src="images/be10X certificate.png" alt="be10x AI Tools Workshop" loading="lazy">
+            </button>
+            <figcaption>
+              <h3>AI tools workshop</h3>
+              <p>Workshop by be10x on AI Tools - July 2026</p>
+            </figcaption>
+          </figure>
+          
+          <figure class="cert">
+            <button class="cert__open" data-full="images/WorldQuant Challenge Bronze Certificate.jpg" aria-label="View certificate: WorldQuant Challenge">
+              <img src="images/WorldQuant Challenge Bronze Certificate.jpg" alt="be10x AI Tools Workshop" loading="lazy">
+            </button>
+            <figcaption>
+              <h3>AI tools workshop</h3>
+              <p>Workshop by be10x on AI Tools - July 2026</p>
+            </figcaption>
+          </figure>
+
+          <figure class="cert">
+            <button class="cert__open" data-full="images/Hari Sri Sasi Vathana G - Letter of Engagement-images-0.jpg" aria-label="View certificate: Letter of Engagement">
+              <img src="images/Hari Sri Sasi Vathana G - Letter of Engagement-images-0.jpg" alt="Certificate title" loading="lazy">
+            </button>
+            <figcaption>
+              <h3>Letter of Engagement - Web Development Internship with Tripple One Solutions</h3>
+              <p>Yet to do - on Feb,2027</p>
+            </figcaption>
+          </figure>
+        </div>
+    
+    </section>
+
+    <!-- ============ HOBBIES ============ -->
+    <section id="hobbies" class="section">
+      <h2>Hobbies</h2>
+      <ul class="hobbies">
+        <!-- EDIT: change the emoji and the word, add or delete <li> -->
+        <li><span aria-hidden="true">🏸</span> Playing sports</li>
+        <li><span aria-hidden="true">🏋🏻‍♀️</span> Working Out</li>
+        <li><span aria-hidden="true">🎬</span> Binge Watching movies and series</li>
+        <li><span aria-hidden="true">🎧</span> Listening to music</li>
+      </ul>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section contact">
+      <h2>Contact</h2>
+      <p class="section__note">Let's get to know.</p>
+      <div class="hero__buttons">
+        <!-- EDIT: replace each link with your own -->
+        <a class="btn btn--solid" href="https://github.com/harisrish2512-ht" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn--solid" href="https://www.linkedin.com/in/hari-sri-sasivathana-g-653126430" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn--solid" href="harisrish2512@gmail.com">Email</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <!-- EDIT: footer line -->
+    <p>Made by Hari, 2026</p>
+  </footer>
+  <!-- Certificate viewer (opened by script.js, do not edit) -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Certificate preview">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Close preview">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
